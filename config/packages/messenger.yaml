@@ -1,0 +1,25 @@
+framework:
+    messenger:
+        failure_transport: failed
+
+        transports:
+            # https://symfony.com/doc/current/messenger.html#transport-configuration
+            async:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                retry_strategy:
+                    max_retries: 3
+                    multiplier: 2
+            failed: 'doctrine://default?queue_name=failed'
+            # sync: 'sync://'
+
+        default_bus: messenger.bus.default
+
+        buses:
+            messenger.bus.default: []
+
+        routing:
+            # Symfony Mailer: send DIRECTLY (synchronously) - REMOVED from async queue
+            # Symfony\Component\Mailer\Messenger\SendEmailMessage: async
+            
+            # Keep async for other messages if needed
+            # 'App\Message\YourMessage': async
