@@ -4,6 +4,16 @@
 {% endblock %}
 
 {% block body %}
+	{% for flash in app.flashes('debug') %}
+		<div class="card" style="background-color: #f8f9fa; border-left: 4px solid #ffc107; margin-bottom: 1.5rem; max-width: 600px;">
+			<div class="card-header" style="background-color: #e9ecef; font-weight: 600; padding: 0.75rem 1rem;">
+				Debug Information
+			</div>
+			<div class="card-body">
+				<pre style="white-space: pre-wrap; font-family: 'Courier New', monospace; font-size: 0.875rem; color: #333; margin: 0;">{{ flash | join('\n') }}</pre>
+			</div>
+		</div>
+	{% endfor %}
 	<div class="page-header">
 		<div>
 			<h1 class="page-title">➕ New Client</h1>

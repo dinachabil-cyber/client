@@ -3,9 +3,11 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
+    # For stateless APIs, we can disable session entirely
     session: 
       cookie_secure: auto
       cookie_samesite: lax
+      handler_id: null
 
     #esi: true
     #fragments: true
